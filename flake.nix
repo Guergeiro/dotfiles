@@ -21,6 +21,11 @@
     nur.inputs.nixpkgs.follows = "nixpkgs";
     nur.inputs.flake-parts.follows = "flake-parts";
 
+    default-browser = {
+      url = "github:macadmins/default-browser";
+      flake = false;
+    };
+
     starship-dracula = {
       url = "github:dracula/starship";
       flake = false;

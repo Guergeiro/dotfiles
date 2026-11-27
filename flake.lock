@@ -100,6 +100,22 @@
         "type": "github"
       }
     },
+    "default-browser": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1788492016,
+        "narHash": "sha256-0g0KyGOvSiMXOnTSPTrh0G2JQXGlvRMZOjbk6+J5Ifw=",
+        "owner": "macadmins",
+        "repo": "default-browser",
+        "rev": "e1ca742a894fb7aef0e0fe6a2ac39c7a7c617f88",
+        "type": "github"
+      },
+      "original": {
+        "owner": "macadmins",
+        "repo": "default-browser",
+        "type": "github"
+      }
+    },
     "diffconflicts": {
       "flake": false,
       "locked": {
@@ -324,6 +340,7 @@
         "ddc-filter-converter_remove_overlap": "ddc-filter-converter_remove_overlap",
         "ddc-source-rg": "ddc-source-rg",
         "ddc-source-vsnip": "ddc-source-vsnip",
+        "default-browser": "default-browser",
         "diffconflicts": "diffconflicts",
         "flake-parts": "flake-parts",
         "home-manager": "home-manager",

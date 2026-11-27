@@ -78,5 +78,43 @@
       };
 
       home.sessionVariables.DEFAULT_BROWSER = lib.getExe pkgs.librewolf;
+
+      targets.darwin.search = "DuckDuckGo";
+      home.activation.setDefaultBrowser = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin (
+        lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+          echo "Setting default browser to LibreWolf..."
+
+          # Create a writeable temporary workspace for compiling this Go package
+          export GOCACHE=$(mktemp -d)
+          export GOPATH=$(mktemp -d)
+          TEMP_WORKSPACE=$(mktemp -d)
+
+          # Copy the entire source from the read-only Nix store to our writeable workspace
+          # This preserves the go.mod, go.sum, and subdirectories
+          cp -r ${inputs.default-browser}/* "$TEMP_WORKSPACE/"
+          chmod -R +w "$TEMP_WORKSPACE"
+
+          # Run Go from the writeable workspace directory so it resolves dependencies properly
+          (
+            cd "$TEMP_WORKSPACE" || exit 1
+            ${pkgs.go}/bin/go run main.go --identifier org.nixos.librewolf
+          )
+
+          ${pkgs.go}/bin/go clean -modcache
+          # Clean up all temporary files
+          rm -rf "$GOCACHE" "$GOPATH" "$TEMP_WORKSPACE"
+        ''
+      );
+
+      # targets.darwin.defaults."com.apple.LaunchServices/com.apple.launchservices.secure".LSHandlers = [
+      #   {
+      #     LSHandlerURLScheme = "http";
+      #     LSHandlerRoleAll = "org.librewolf.librewolf";
+      #   }
+      #   {
+      #     LSHandlerURLScheme = "https";
+      #     LSHandlerRoleAll = "org.librewolf.librewolf";
+      #   }
+      # ];
     };
 }
