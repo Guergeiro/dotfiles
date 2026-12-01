@@ -4,30 +4,11 @@
     {
       host,
       lib,
-      pkgs,
       config,
       ...
     }:
     let
       inherit (inputs) nix-secrets;
-      sshConfig = host.sshConfig or [ ];
-
-      settings = builtins.listToAttrs (
-        map (config: {
-          name = config.Hostname;
-          value =
-            let
-              expandedAttrs = builtins.mapAttrs (
-                key: value:
-                if builtins.isString value then
-                  builtins.replaceStrings [ "cloudflared" ] [ "${pkgs.cloudflared}/bin/cloudflared" ] value
-                else
-                  value
-              ) config;
-            in
-            expandedAttrs;
-        }) sshConfig
-      );
     in
     {
       programs.ssh = {
@@ -37,7 +18,7 @@
           "${config.home.homeDirectory}/.colima/ssh_config"
         ];
         settings = lib.mkMerge [
-          settings
+          host.sshConfig or { }
           {
             "*" = {
               ForwardAgent = false;
