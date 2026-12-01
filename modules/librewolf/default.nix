@@ -79,7 +79,8 @@
 
       home.sessionVariables.DEFAULT_BROWSER = lib.getExe pkgs.librewolf;
 
-      targets.darwin.search = "DuckDuckGo";
+      targets.darwin.search = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin "DuckDuckGo";
+
       # home.activation.setDefaultBrowser = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin (
       #   lib.hm.dag.entryAfter [ "writeBoundary" ] ''
       #     echo "Setting default browser to LibreWolf..."
