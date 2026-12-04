@@ -24,10 +24,3 @@ def create_screens(outputs: list[Output]) -> list[Screen]:
         screen.is_main = is_main
         screens.append(screen)
     return screens
-
-
-@hook.subscribe.client_mouse_enter
-def client_mouse_enter(client):
-    if client.screen is not qtile.current_screen:
-        qtile.focus_screen(client.screen.index)
-        client.focus(warp=False)

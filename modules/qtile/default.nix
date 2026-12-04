@@ -9,7 +9,7 @@
     }:
     let
       qtileDir = "${inputs.self}/modules/qtile/qtile";
-      kanshi_exec = [ "qtile cmd-obj -o cmd -f reconfigure_screens" ];
+      kanshi_exec = [ "qtile cmd-obj -o cmd -f reload_config" ];
 
       output_laptop = {
         criteria = "eDP-1";
@@ -37,7 +37,6 @@
       services.blueman-applet.enable = pkgs.stdenv.hostPlatform.isLinux;
       services.kanshi = {
         enable = pkgs.stdenv.hostPlatform.isLinux;
-        systemdTarget = "";
         settings = [
           {
             profile.name = "undocked";

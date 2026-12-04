@@ -23,7 +23,7 @@
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
-
+import os
 import subprocess
 
 from libqtile import layout, qtile, hook
@@ -39,19 +39,30 @@ from constants import MONITORS
 @hook.subscribe.startup_once
 def autostart():
     if qtile.core.name == "wayland":
+        os.environ.setdefault("XDG_CURRENT_DESKTOP", "qtile")
+        env_vars = [
+            "WAYLAND_DISPLAY",
+            "DISPLAY",
+            "XDG_CURRENT_DESKTOP",
+            "XDG_SESSION_TYPE",
+            "XDG_SESSION_DESKTOP",
+        ]
         subprocess.run(
-            [
-                "systemctl",
-                "--user",
-                "import-environment",
-                "WAYLAND_DISPLAY",
-                "DISPLAY",
-                "XDG_SESSION_TYPE",
-                "XDG_SESSION_DESKTOP",
-            ],
+            ["systemctl", "--user", "import-environment", *env_vars],
             check=False,
         )
-        subprocess.run(["systemctl", "--user", "start", "kanshi.service"], check=False)
+        subprocess.run(
+            ["dbus-update-activation-environment", "--systemd", *env_vars],
+            check=False,
+        )
+        subprocess.run(
+            ["systemctl", "--user", "restart", "graphical-session.target"],
+            check=False,
+        )
+        subprocess.run(
+            ["systemctl", "--user", "restart", "kanshi.service", "darkman.service"],
+            check=False,
+        )
 
     subprocess.run(["systemctl", "--user", "restart", "blueman-applet.service"], check=False)
     subprocess.run(["systemctl", "--user", "restart", "nm-applet.service"], check=False)
@@ -109,7 +120,7 @@ floating_layout = layout.Floating(
 auto_fullscreen = True
 focus_on_window_activation = "smart"
 focus_previous_on_window_remove = False
-reconfigure_screens = True
+reconfigure_screens = False
 
 # If things like steam games want to auto-minimize themselves when losing
 # focus, should we respect this or not?
