@@ -34,7 +34,6 @@ from libqtile.backend.wayland import InputConfig
 from groups import create_groups
 from binds import create_keymaps, create_mousemaps
 from screens import create_screens
-from constants import MONITORS
 
 @hook.subscribe.startup_once
 def autostart():

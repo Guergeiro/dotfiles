@@ -11,26 +11,42 @@
       qtileDir = "${inputs.self}/modules/qtile/qtile";
       kanshi_exec = [ "qtile cmd-obj -o cmd -f reload_config" ];
 
-      output_laptop = {
-        criteria = "eDP-1";
-        mode = "1920x1200@60";
-      };
+      external_id_1 = "CNK107263B";
+      external_id_2 = "CNK107262X";
+      external_id_3 = "HTHM101954";
+      laptop_id = "eDP-1";
 
       output_external_1 = {
-        criteria = "HP Inc. HP E27 G4 CNK107263B";
+        criteria = "HP Inc. HP E27 G4 ${external_id_1}";
         mode = "1920x1080@60";
       };
 
+      output_laptop = {
+        criteria = laptop_id;
+        mode = "1920x1200@60";
+      };
+
       output_external_2 = {
-        criteria = "HP Inc. HP E27 G4 CNK107262X";
+        criteria = "HP Inc. HP E27 G4 ${external_id_2}";
         mode = "1920x1080@60";
       };
     in
     {
-      home.file.".config/qtile/" = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
+      xdg.configFile."qtile/" = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
         source = config.lib.file.mkOutOfStoreSymlink "${qtileDir}/";
         force = true;
         recursive = true;
+      };
+      xdg.configFile."qtile/monitors.py" = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
+        text = ''
+          MONITORS = [
+              ("serial", "${external_id_1}"),
+              ("serial", "${external_id_2}"),
+              ("serial", "${external_id_3}"),
+              ("port", "${laptop_id}"),
+          ]
+        '';
+        force = true;
       };
 
       services.clipcat.enable = pkgs.stdenv.hostPlatform.isLinux;

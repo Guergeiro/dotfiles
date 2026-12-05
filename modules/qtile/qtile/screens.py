@@ -1,7 +1,7 @@
 from libqtile import qtile, hook
 from libqtile.config import Screen, Output
 from widgets import create_screen
-from constants import MONITORS
+from monitors import MONITORS
 
 def output_priority(output: Output) -> int:
     for priority, (field, value) in enumerate(MONITORS):
