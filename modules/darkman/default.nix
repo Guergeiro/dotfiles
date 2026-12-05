@@ -7,7 +7,7 @@
         enable = pkgs.stdenv.hostPlatform.isLinux;
         settings = {
           lat = 38.74;
-          lon = -9.20;
+          lng = -9.20;
           usegeoclue = false;
         };
       };
