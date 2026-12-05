@@ -55,16 +55,14 @@ def autostart():
             check=False,
         )
         subprocess.run(
-            ["systemctl", "--user", "restart", "graphical-session.target"],
-            check=False,
-        )
-        subprocess.run(
-            ["systemctl", "--user", "restart", "kanshi.service", "darkman.service"],
+            [ "sh", "-c", "sleep 1 && systemctl --user start nixos-fake-graphical-session.target" ],
             check=False,
         )
 
-    subprocess.run(["systemctl", "--user", "restart", "blueman-applet.service"], check=False)
-    subprocess.run(["systemctl", "--user", "restart", "nm-applet.service"], check=False)
+    subprocess.run(
+        ["systemctl", "--user", "restart", "blueman-applet.service", "nm-applet.service"],
+        check=False,
+    )
 
 layouts = [
     layout.Max(),
