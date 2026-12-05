@@ -49,7 +49,3 @@ def create_screen(is_main: bool) -> Screen:
     )
     screen.is_main = is_main
     return screen
-
-@hook.subscribe.screens_reconfigured
-def recreate_screen_bars():
-    qtile.reload_config()

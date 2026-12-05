@@ -59,10 +59,7 @@ def autostart():
             check=False,
         )
 
-    subprocess.run(
-        ["systemctl", "--user", "restart", "blueman-applet.service", "nm-applet.service"],
-        check=False,
-    )
+    subprocess.run(["systemctl", "--user", "restart", "blueman-applet.service", "nm-applet.service"], check=False)
 
 layouts = [
     layout.Max(),
@@ -117,7 +114,7 @@ floating_layout = layout.Floating(
 auto_fullscreen = True
 focus_on_window_activation = "smart"
 focus_previous_on_window_remove = False
-reconfigure_screens = False
+reconfigure_screens = True
 
 # If things like steam games want to auto-minimize themselves when losing
 # focus, should we respect this or not?

@@ -9,27 +9,47 @@
     }:
     let
       qtileDir = "${inputs.self}/modules/qtile/qtile";
-      kanshi_exec = [ "qtile cmd-obj -o cmd -f reload_config" ];
+      kanshi_exec = [ ];
 
-      external_id_1 = "CNK107263B";
-      external_id_2 = "CNK107262X";
-      external_id_3 = "HTHM101954";
-      laptop_id = "eDP-1";
-
-      output_external_1 = {
-        criteria = "HP Inc. HP E27 G4 ${external_id_1}";
-        mode = "1920x1080@60";
+      external_1 = {
+        id = "CNK107263B";
+        width = "1920";
+        height = "1080";
+        hz = "60";
+      };
+      external_2 = {
+        id = "CNK107262X";
+        width = "1920";
+        height = "1080";
+        hz = "60";
+      };
+      external_3 = {
+        id = "HTHM101954";
+        width = "1920";
+        height = "1080";
+        hz = "120";
+      };
+      laptop = {
+        id = "eDP-1";
+        width = "1920";
+        height = "1200";
+        hz = "60";
       };
 
-      output_laptop = {
-        criteria = laptop_id;
-        mode = "1920x1200@60";
+      output_external_1 = {
+        criteria = "HP Inc. HP E27 G4 ${external_1.id}";
+        mode = "${external_1.width}x${external_1.height}@${external_1.hz}";
       };
 
       output_external_2 = {
-        criteria = "HP Inc. HP E27 G4 ${external_id_2}";
-        mode = "1920x1080@60";
+        criteria = "HP Inc. HP E27 G4 ${external_2.id}";
+        mode = "${external_2.width}x${external_2.height}@${external_2.hz}";
       };
+      output_laptop = {
+        criteria = laptop.id;
+        mode = "${laptop.width}x${laptop.height}@${laptop.hz}";
+      };
+
     in
     {
       xdg.configFile."qtile/" = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
@@ -40,10 +60,10 @@
       xdg.configFile."qtile/monitors.py" = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
         text = ''
           MONITORS = [
-              ("serial", "${external_id_1}"),
-              ("serial", "${external_id_2}"),
-              ("serial", "${external_id_3}"),
-              ("port", "${laptop_id}"),
+              ("serial", "${external_1.id}"),
+              ("serial", "${external_2.id}"),
+              ("serial", "${external_3.id}"),
+              ("port", "${laptop.id}"),
           ]
         '';
         force = true;
@@ -66,7 +86,7 @@
             profile.exec = kanshi_exec;
             profile.outputs = [
               (lib.mergeAttrs output_laptop { status = "disable"; })
-              (lib.mergeAttrs output_external_1 { position = "1920,0"; })
+              (lib.mergeAttrs output_external_1 { position = "${external_1.width},0"; })
               (lib.mergeAttrs output_external_2 { position = "0,0"; })
             ];
           }
@@ -74,10 +94,10 @@
             profile.name = "laptop_monitor";
             profile.exec = kanshi_exec;
             profile.outputs = [
-              (lib.mergeAttrs output_laptop { position = "0,1080"; })
+              (lib.mergeAttrs output_laptop { position = "0,0"; })
               {
                 criteria = "*";
-                position = "0,0";
+                position = "0,-${laptop.height}";
               }
             ];
           }
