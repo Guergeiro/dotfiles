@@ -300,6 +300,22 @@
         "type": "github"
       }
     },
+    "qtile-dracula": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1732575177,
+        "narHash": "sha256-nPPfvW44QEE65+NrPoQETK06YiDFTZvfNq3jn5jyuO4=",
+        "owner": "dracula",
+        "repo": "qtile",
+        "rev": "b0d77d1808bb4dfe694730223b4113c706b85807",
+        "type": "github"
+      },
+      "original": {
+        "owner": "dracula",
+        "repo": "qtile",
+        "type": "github"
+      }
+    },
     "rofi-dracula": {
       "flake": false,
       "locked": {
@@ -335,6 +351,7 @@
         "nixpkgs": "nixpkgs",
         "nur": "nur",
         "opencode-dracula": "opencode-dracula",
+        "qtile-dracula": "qtile-dracula",
         "rofi-dracula": "rofi-dracula",
         "scalpel": "scalpel",
         "starship-dracula": "starship-dracula",

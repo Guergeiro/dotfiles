@@ -45,6 +45,11 @@
       flake = false;
     };
 
+    qtile-dracula = {
+      url = "github:dracula/qtile";
+      flake = false;
+    };
+
     mattpocock-skills = {
       url = "github:mattpocock/skills";
       flake = false;

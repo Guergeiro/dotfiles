@@ -34,11 +34,13 @@ from libqtile.backend.wayland import InputConfig
 from groups import create_groups
 from binds import create_keymaps, create_mousemaps
 from screens import create_screens
+from dracula.themes.dracula import Dracula
 
 @hook.subscribe.startup_once
 def autostart():
     if qtile.core.name == "wayland":
-        os.environ.setdefault("XDG_CURRENT_DESKTOP", "qtile")
+        os.environ.setdefault("XDG_CURRENT_DESKTOP", "qtile:wlroots")
+        os.environ.setdefault("XDG_SESSION_DESKTOP", "qtile:wlroots")
         env_vars = [
             "WAYLAND_DISPLAY",
             "DISPLAY",
@@ -58,30 +60,40 @@ def autostart():
             [ "sh", "-c", "sleep 1 && systemctl --user start nixos-fake-graphical-session.target" ],
             check=False,
         )
+    else:
+        os.environ.setdefault("XDG_CURRENT_DESKTOP", "qtile")
+        os.environ.setdefault("XDG_SESSION_TYPE", "x11")
 
     subprocess.run(["systemctl", "--user", "restart", "blueman-applet.service", "nm-applet.service"], check=False)
 
+@hook.subscribe.client_managed
+def floating_windows_front(client) -> None:
+    """
+    Floating windows spawn below others (exclusive to wayland)
+    With this function we force floating windows to spawn front
+    """
+
+    if client.floating:
+        client.keep_above(enable=True)
+
+colors = Dracula()
+
 layouts = [
     layout.Max(),
-    # layout.Columns(border_focus_stack=["#d75f5f", "#8f3d3d"], border_width=2, fair=True),
-    # Try more layouts by unleashing below layouts.
-    # layout.Stack(num_stacks=2),
-    # layout.Bsp(),
-    layout.Matrix(border_focus=["#d75f5f", "#8f3d3d"], border_width=2),
-    # layout.MonadTall(),
-    # layout.MonadWide(),
-    # layout.RatioTile(),
-    # layout.Tile(),
-    # layout.TreeTab(),
-    # layout.VerticalTile(),
-    # layout.Zoomy(),
+    layout.Matrix(
+        border_focus=colors["pink"],
+        border_normal=colors["cyan"],
+        border_width=2,
+        margin=2,
+    ),
 ]
 
 widget_defaults = dict(
-    font="sans",
+    font="FantasqueSansM Nerd Font",
     fontsize=12,
     padding=3,
 )
+widget_defaults.update(colors)
 extension_defaults = widget_defaults.copy()
 
 groups = create_groups()

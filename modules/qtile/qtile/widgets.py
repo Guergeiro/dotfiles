@@ -3,11 +3,11 @@ import libqtile.resources
 from libqtile import bar, hook, qtile
 from libqtile.config import Screen
 from qtile_extras import widget
-from constants import MAIN_KEYS, SECONDARY_KEYS
+from constants import MAIN_KEYS, SECONDARY_KEYS, DRACULA
 
-logo = os.path.join(os.path.dirname(libqtile.resources.__file__), "logo.png")
+logo = os.path.join(DRACULA, "wallpapers", "dracula_qtile.png")
 
-def create_groupbox(is_main: bool) -> widget.GroupBox:
+def create_groupbox_widget(is_main: bool) -> widget.GroupBox:
     visible = MAIN_KEYS if is_main else SECONDARY_KEYS
     return widget.GroupBox(
         visible_groups=visible,
@@ -16,10 +16,10 @@ def create_groupbox(is_main: bool) -> widget.GroupBox:
         highlight_method='block',
     )
 
-def create_bar(is_main: bool) -> bar.Bar:
+def create_bar_widget(is_main: bool) -> bar.Bar:
     top_widgets = [
         widget.QuickExit(),
-        create_groupbox(is_main),
+        create_groupbox_widget(is_main),
         widget.Spacer()
     ]
 
@@ -38,14 +38,13 @@ def create_bar(is_main: bool) -> bar.Bar:
     return bar.Bar(
         top_widgets,
         24,
-        background="#000000",
     )
 
-def create_screen(is_main: bool) -> Screen:
+def create_screen_widget(is_main: bool) -> Screen:
     screen = Screen(
-        top=create_bar(is_main),
+        top=create_bar_widget(is_main),
         wallpaper=logo,
-        wallpaper_mode="center",
+        wallpaper_mode="stretch",
     )
     screen.is_main = is_main
     return screen

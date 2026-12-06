@@ -1,7 +1,7 @@
 from libqtile import qtile, hook
 from libqtile.config import Screen, Output
-from widgets import create_screen
-from monitors import MONITORS
+from widgets import create_screen_widget
+from constants import MONITORS
 
 def output_priority(output: Output) -> int:
     for priority, (field, value) in enumerate(MONITORS):
@@ -20,7 +20,7 @@ def create_screens(outputs: list[Output]) -> list[Screen]:
 
     for output in outputs:
         is_main = output == highest_priority_output
-        screen = create_screen(is_main=is_main)
+        screen = create_screen_widget(is_main=is_main)
         screen.is_main = is_main
         screens.append(screen)
     return screens

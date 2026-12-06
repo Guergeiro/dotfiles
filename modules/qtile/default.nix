@@ -57,7 +57,7 @@
         force = true;
         recursive = true;
       };
-      xdg.configFile."qtile/monitors.py" = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
+      xdg.configFile."qtile/constants.py" = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
         text = ''
           MONITORS = [
               ("serial", "${external_1.id}"),
@@ -65,8 +65,27 @@
               ("serial", "${external_3.id}"),
               ("port", "${laptop.id}"),
           ]
+
+          MAX_SIZE = 9
+
+          MAIN_KEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
+          SECONDARY_KEYS = ["q", "w", "e", "r", "t", "y", "u", "i", "o"]
+
+          MOD = "mod4"
+          ALT = "mod1"
+          LSHIFT = "shift"
+          CTRL = "control"
+          ROFI = "rofi -show drun"
+          SCREENSHOOTER = "xfce4-screenshooter"
+          MONITORTOOL = "xfce4-display-settings"
+          DRACULA = "${config.xdg.configHome}/qtile/dracula";
         '';
         force = true;
+      };
+      xdg.configFile."qtile/dracula/" = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
+        source = "${inputs.qtile-dracula}";
+        force = true;
+        recursive = true;
       };
 
       services.clipcat.enable = pkgs.stdenv.hostPlatform.isLinux;
@@ -86,8 +105,8 @@
             profile.exec = kanshi_exec;
             profile.outputs = [
               (lib.mergeAttrs output_laptop { status = "disable"; })
-              (lib.mergeAttrs output_external_1 { position = "${external_1.width},0"; })
-              (lib.mergeAttrs output_external_2 { position = "0,0"; })
+              (lib.mergeAttrs output_external_1 { position = "${external_2.width},-${laptop.height}"; })
+              (lib.mergeAttrs output_external_2 { position = "0,-${laptop.height}"; })
             ];
           }
           {
