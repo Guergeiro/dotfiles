@@ -50,6 +50,11 @@
       flake = false;
     };
 
+    firefox-dracula = {
+      url = "github:dracula/firefox";
+      flake = false;
+    };
+
     mattpocock-skills = {
       url = "github:mattpocock/skills";
       flake = false;

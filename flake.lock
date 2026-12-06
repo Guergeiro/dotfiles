@@ -132,6 +132,22 @@
         "type": "github"
       }
     },
+    "firefox-dracula": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1738853661,
+        "narHash": "sha256-NvZMHuGx73vUEPLh3YH/M+pLxYhQHZwGCT4pwjl2uCo=",
+        "owner": "dracula",
+        "repo": "firefox",
+        "rev": "1a53978f03e83e6c263feb2d75d4cfb58365a0fe",
+        "type": "github"
+      },
+      "original": {
+        "owner": "dracula",
+        "repo": "firefox",
+        "type": "github"
+      }
+    },
     "flake-parts": {
       "inputs": {
         "nixpkgs-lib": "nixpkgs-lib"
@@ -342,6 +358,7 @@
         "ddc-source-vsnip": "ddc-source-vsnip",
         "default-browser": "default-browser",
         "diffconflicts": "diffconflicts",
+        "firefox-dracula": "firefox-dracula",
         "flake-parts": "flake-parts",
         "home-manager": "home-manager",
         "import-tree": "import-tree",

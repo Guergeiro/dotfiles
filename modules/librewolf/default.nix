@@ -8,8 +8,21 @@
       ...
     }:
     let
-      nur = inputs.nur.legacyPackages.${pkgs.stdenv.hostPlatform.system};
+      nur = import inputs.nur {
+        pkgs = pkgs;
+        nurpkgs = import inputs.nixpkgs {
+          system = pkgs.stdenv.hostPlatform.system;
+          config.allowUnfree = true;
+        };
+      };
       inherit (host) username;
+
+      alucard = builtins.fromJSON (
+        builtins.readFile "${inputs.firefox-dracula}/Addon/light/manifest.json"
+      );
+      dracula = builtins.fromJSON (
+        builtins.readFile "${inputs.firefox-dracula}/Addon/dark/manifest.json"
+      );
     in
     {
       programs.librewolf = {
@@ -18,49 +31,66 @@
           "en-GB"
           "pt-PT"
         ];
-        settings = lib.mkMerge [
-          {
+        settings = {
+          # We manage extensions via nix
+          "extensions.autoDisableScopes" = 0;
+          "extensions.update.enabled" = false;
+          "extensions.update.autoUpdateDefault" = false;
+
+          "extensions.activeThemeID" = "{b743f56d-1cc1-4048-8ba6-f9c2ab7aa54d}";
+          "browser.theme.content-theme" = 0;
+        };
+
+        globalExtensions = with nur.repos.rycee.firefox-addons; [
+          dracula-dark-colorscheme
+        ];
+        profiles."${username}" = {
+          settings = {
+            "extensions.autoDisableScopes" = 0;
+
+            "extensions.activeThemeID" = "{b743f56d-1cc1-4048-8ba6-f9c2ab7aa54d}";
+            "browser.theme.content-theme" = 0;
+
             # Reopen windows/tabs
+            "browser.toolbars.bookmarks.visibility" = "newtab";
             "browser.startup.page" = 3;
+
+            # Some privacy settings are too hardcore
             "privacy.clearOnShutdown.history" = false;
             "privacy.resistFingerprinting" = false;
             "privacy.clearOnShutdown.cookies" = false;
             "privacy.clearOnShutdown_v2.cookiesAndStorage" = false;
-            "browser.toolbars.bookmarks.visibility" = "newtab";
-            # We manage extensions via nix
-            "extensions.autoDisableScopes" = 0;
-            "extensions.update.enabled" = false;
-            "extensions.update.autoUpdateDefault" = false;
-          }
-        ];
-        profiles."${username}".extensions = {
-          force = true;
-          packages = with nur.repos.rycee.firefox-addons; [
-            ublock-origin
-            bitwarden
-          ];
-          settings = {
-            "uBlock0@raymondhill.net" = {
-              settings = {
-                selectedFilterLists = [
-                  "user-filters"
-                  "ublock-filters"
-                  "ublock-badware"
-                  "ublock-privacy"
-                  "ublock-quick-fixes"
-                  "ublock-unbreak"
-                  "easylist"
-                  "easyprivacy"
-                  "LegitimateURLShortener"
-                  "adguard-spyware-url"
-                  "urlhaus-1"
-                  "curben-phishing"
-                  "plowe-0"
-                  "fanboy-cookiemonster"
-                  "ublock-cookies-easylist"
-                  "adguard-cookies"
-                  "ublock-cookies-adguard"
-                ];
+          };
+          extensions = {
+            force = true;
+            packages = with nur.repos.rycee.firefox-addons; [
+              ublock-origin
+              bitwarden
+            ];
+            settings = {
+              "uBlock0@raymondhill.net" = {
+                force = true;
+                settings = {
+                  selectedFilterLists = [
+                    "user-filters"
+                    "ublock-filters"
+                    "ublock-badware"
+                    "ublock-privacy"
+                    "ublock-quick-fixes"
+                    "ublock-unbreak"
+                    "easylist"
+                    "easyprivacy"
+                    "LegitimateURLShortener"
+                    "adguard-spyware-url"
+                    "urlhaus-1"
+                    "curben-phishing"
+                    "plowe-0"
+                    "fanboy-cookiemonster"
+                    "ublock-cookies-easylist"
+                    "adguard-cookies"
+                    "ublock-cookies-adguard"
+                  ];
+                };
               };
             };
           };
