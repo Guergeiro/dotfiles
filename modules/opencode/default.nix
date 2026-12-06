@@ -112,7 +112,7 @@
         themes = {
           dracula = builtins.fromJSON (builtins.readFile "${inputs.opencode-dracula}/dracula.json");
         };
-        tui.theme = "dracula";
+        cli.theme = "dracula";
         skills =
           let
             superpowers-selected-skills = [
