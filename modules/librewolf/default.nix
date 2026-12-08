@@ -23,6 +23,29 @@
       dracula = builtins.fromJSON (
         builtins.readFile "${inputs.firefox-dracula}/Addon/dark/manifest.json"
       );
+
+      sharedSettings = {
+        # We manage extensions via nix
+        "extensions.autoDisableScopes" = 0;
+        "extensions.enabledScopes" = 3;
+        "extensions.update.enabled" = false;
+        "extensions.update.autoUpdateDefault" = false;
+
+        "extensions.activeThemeID" = "{b743f56d-1cc1-4048-8ba6-f9c2ab7aa54d}";
+        "browser.theme.content-theme" = 0;
+
+        # Reopen windows/tabs
+        "browser.toolbars.bookmarks.visibility" = "newtab";
+        "browser.startup.page" = 3;
+
+        # Some privacy settings are too hardcore
+        "privacy.clearOnShutdown.history" = false;
+        "privacy.resistFingerprinting" = false;
+        "privacy.clearOnShutdown.cookies" = false;
+        "privacy.clearOnShutdown_v2.cookiesAndStorage" = false;
+
+        "browser.toolbarbuttons.introduced.fire-button" = false;
+      };
     in
     {
       programs.librewolf = {
@@ -31,36 +54,13 @@
           "en-GB"
           "pt-PT"
         ];
-        settings = {
-          # We manage extensions via nix
-          "extensions.autoDisableScopes" = 0;
-          "extensions.update.enabled" = false;
-          "extensions.update.autoUpdateDefault" = false;
-
-          "extensions.activeThemeID" = "{b743f56d-1cc1-4048-8ba6-f9c2ab7aa54d}";
-          "browser.theme.content-theme" = 0;
-        };
+        settings = sharedSettings;
 
         globalExtensions = with nur.repos.rycee.firefox-addons; [
           dracula-dark-colorscheme
         ];
         profiles."${username}" = {
-          settings = {
-            "extensions.autoDisableScopes" = 0;
-
-            "extensions.activeThemeID" = "{b743f56d-1cc1-4048-8ba6-f9c2ab7aa54d}";
-            "browser.theme.content-theme" = 0;
-
-            # Reopen windows/tabs
-            "browser.toolbars.bookmarks.visibility" = "newtab";
-            "browser.startup.page" = 3;
-
-            # Some privacy settings are too hardcore
-            "privacy.clearOnShutdown.history" = false;
-            "privacy.resistFingerprinting" = false;
-            "privacy.clearOnShutdown.cookies" = false;
-            "privacy.clearOnShutdown_v2.cookiesAndStorage" = false;
-          };
+          settings = sharedSettings;
           extensions = {
             force = true;
             packages = with nur.repos.rycee.firefox-addons; [
@@ -68,29 +68,28 @@
               bitwarden
             ];
             settings = {
+              "{446900e4-71c2-419f-a6a7-df9c091e268b}".force = true;
               "uBlock0@raymondhill.net" = {
                 force = true;
-                settings = {
-                  selectedFilterLists = [
-                    "user-filters"
-                    "ublock-filters"
-                    "ublock-badware"
-                    "ublock-privacy"
-                    "ublock-quick-fixes"
-                    "ublock-unbreak"
-                    "easylist"
-                    "easyprivacy"
-                    "LegitimateURLShortener"
-                    "adguard-spyware-url"
-                    "urlhaus-1"
-                    "curben-phishing"
-                    "plowe-0"
-                    "fanboy-cookiemonster"
-                    "ublock-cookies-easylist"
-                    "adguard-cookies"
-                    "ublock-cookies-adguard"
-                  ];
-                };
+                settings.selectedFilterLists = [
+                  "user-filters"
+                  "ublock-filters"
+                  "ublock-badware"
+                  "ublock-privacy"
+                  "ublock-quick-fixes"
+                  "ublock-unbreak"
+                  "easylist"
+                  "easyprivacy"
+                  "LegitimateURLShortener"
+                  "adguard-spyware-url"
+                  "urlhaus-1"
+                  "curben-phishing"
+                  "plowe-0"
+                  "fanboy-cookiemonster"
+                  "ublock-cookies-easylist"
+                  "adguard-cookies"
+                  "ublock-cookies-adguard"
+                ];
               };
             };
           };
