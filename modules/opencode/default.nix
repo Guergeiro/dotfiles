@@ -112,7 +112,12 @@
         themes = {
           dracula = builtins.fromJSON (builtins.readFile "${inputs.opencode-dracula}/dracula.json");
         };
-        cli.theme = "dracula";
+        cli = {
+          theme = {
+            name = "dracula";
+            mode = "system";
+          };
+        };
         skills =
           let
             superpowers-selected-skills = [
