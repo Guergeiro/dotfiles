@@ -18,9 +18,6 @@
     let
       inherit (host) username;
 
-      dotfilesBaseCmd = "home-manager switch --flake $HOME/Documents/guergeiro/dotfiles";
-      dotfilesUpdate = "${dotfilesBaseCmd}/.#${hostname}";
-
       homeDirectory =
         if !standalone then
           osConfig.users.users.${username}.home
@@ -31,41 +28,40 @@
       imports = [
         inputs.agenix.homeManagerModules.default
 
-        self.homeModules.alacritty
-        self.homeModules.bruno
-        self.homeModules.discord
-        self.homeModules.gimp
-        self.homeModules.keepassxc
-        self.homeModules.librewolf
-        self.homeModules.localsend
-        self.homeModules.mos
-        self.homeModules.obs
-        self.homeModules.rofi
-        self.homeModules.signal
-        self.homeModules.spotify
-        self.homeModules.thunderbird
-        self.homeModules.whatsapp
-        self.homeModules.zmk
-
         self.homeModules.aerospace
-        self.homeModules.qtile
-
+        self.homeModules.alacritty
         self.homeModules.ansible
         self.homeModules.aws
         self.homeModules.bash
+        self.homeModules.bruno
         self.homeModules.colima
         self.homeModules.darkman
         self.homeModules.direnv
+        self.homeModules.discord
+        self.homeModules.gimp
         self.homeModules.git
         self.homeModules.gomi
         self.homeModules.gradle
         self.homeModules.karabiner
+        self.homeModules.keepassxc
+        self.homeModules.librewolf
+        self.homeModules.localsend
+        self.homeModules.mos
+        self.homeModules.nh
+        self.homeModules.obs
         self.homeModules.opencode
+        self.homeModules.qtile
         self.homeModules.readline
+        self.homeModules.rofi
+        self.homeModules.signal
+        self.homeModules.spotify
         self.homeModules.ssh
         self.homeModules.starship
+        self.homeModules.thunderbird
         self.homeModules.tmux
         self.homeModules.vim
+        self.homeModules.whatsapp
+        self.homeModules.zmk
       ];
 
       # Home Manager needs a bit of information about you and the paths it should
@@ -106,10 +102,6 @@
 
       home.preferXdgDirectories = true;
       xdg.mimeApps.enable = pkgs.stdenv.hostPlatform.isLinux;
-
-      home.shellAliases = lib.mkIf standalone {
-        "dotfiles-update" = dotfilesUpdate;
-      };
 
       targets.darwin.copyApps.enable = pkgs.stdenv.hostPlatform.isDarwin;
       targets.darwin.linkApps.enable = false;
