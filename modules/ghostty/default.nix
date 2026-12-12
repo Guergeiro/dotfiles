@@ -15,6 +15,9 @@ in
         theme = "Dracula";
         font-family = fontFamily;
         font-style = style;
+        font-style-bold = style;
+        font-style-italic = style;
+        font-style-bold-italic = style;
         cursor-style = "block";
         cursor-style-blink = true;
         shell-integration-features = "no-cursor";
