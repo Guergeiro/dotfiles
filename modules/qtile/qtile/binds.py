@@ -1,9 +1,6 @@
 from libqtile.config import Key, Group, Click, Drag
 from libqtile.lazy import lazy
-from libqtile.utils import guess_terminal
-from constants import MOD, ALT, LSHIFT, CTRL, ROFI, SCREENSHOOTER, MONITORTOOL, MAIN_KEYS
-
-terminal = guess_terminal()
+from constants import MOD, ALT, LSHIFT, CTRL, ROFI, SCREENSHOOTER, MONITORTOOL, MAIN_KEYS, TERMINAL
 
 def _screen_index_for_group(qtile, name: str) -> int:
     if len(qtile.screens) == 1:
@@ -43,7 +40,7 @@ def create_keymaps(groups: list[Group] = []) -> list[Key]:
         Key([MOD, LSHIFT], "j", lazy.layout.shuffle_down(), desc="Move window down"),
         Key([MOD, LSHIFT], "k", lazy.layout.shuffle_up(), desc="Move window up"),
 
-        Key([MOD], "Return", lazy.spawn(terminal), desc="Launch terminal"),
+        Key([MOD], "Return", lazy.spawn(TERMINAL), desc="Launch terminal"),
         Key([ALT], "F4", lazy.window.kill(), desc="Kill focused window"),
         Key([], "F11", lazy.window.toggle_fullscreen(), desc="Toggle fullscreen"),
         Key([MOD], "f", lazy.window.toggle_floating(), desc="Toggle floating"),

@@ -75,7 +75,8 @@
           ALT = "mod1"
           LSHIFT = "shift"
           CTRL = "control"
-          ROFI = "rofi -show drun"
+          TERMINAL = "${lib.getExe pkgs.ghostty}"
+          ROFI = "${lib.getExe pkgs.rofi} -show drun"
           SCREENSHOOTER = "xfce4-screenshooter"
           MONITORTOOL = "xfce4-display-settings"
           DRACULA = "${config.xdg.configHome}/qtile/dracula";
