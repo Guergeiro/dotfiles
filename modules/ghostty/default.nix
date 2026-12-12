@@ -14,6 +14,7 @@ in
       settings = {
         theme = "Dracula";
         font-family = fontFamily;
+        font-size = 16;
         font-style = style;
         font-style-bold = style;
         font-style-italic = style;
