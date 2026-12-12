@@ -24,6 +24,8 @@ in
         window-padding-x = 0;
         window-padding-y = 0;
         keybind = [
+          "ctrl+shift+v=paste_from_clipboard"
+          "ctrl+shift+c=copy_to_clipboard"
           "ctrl+==increase_font_size:1"
           "ctrl+-=decrease_font_size:1"
         ];
