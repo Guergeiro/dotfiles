@@ -1,13 +1,15 @@
 { inputs, ... }:
 {
   flake.homeModules.starship =
-    { lib, ... }:
+    { lib, pkgs, ... }:
     let
       draculaPalette = fromTOML (builtins.readFile "${inputs.starship-dracula}/starship.toml");
     in
     {
       programs.starship = {
         enable = true;
+        enableBashIntegration = true;
+        enableZshIntegration = pkgs.stdenv.hostPlatform.isDarwin;
         settings = lib.recursiveUpdate {
           add_newline = true;
           format = lib.concatStrings [
