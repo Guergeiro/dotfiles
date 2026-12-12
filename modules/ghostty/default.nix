@@ -1,0 +1,29 @@
+{ ... }:
+let
+
+  fontFamily = "FantasqueSansM Nerd Font";
+  style = "Bold";
+in
+{
+  flake.homeModules.ghostty = { pkgs, ... }: {
+    programs.ghostty = {
+      enable = true;
+      enableBashIntegration = true;
+      enableZshIntegration = pkgs.stdenv.hostPlatform.isDarwin;
+      clearDefaultKeybinds = true;
+      settings = {
+        theme = "Dracula";
+        font-family = fontFamily;
+        font-style = style;
+        cursor-style = "block";
+        cursor-style-blink = false;
+        window-padding-x = 0;
+        window-padding-y = 0;
+        keybind = [
+          "ctrl+==increase_font_size:1"
+          "ctrl+-=decrease_font_size:1"
+        ];
+      };
+    };
+  };
+}

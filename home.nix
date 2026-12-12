@@ -38,6 +38,7 @@
         self.homeModules.darkman
         self.homeModules.direnv
         self.homeModules.discord
+        self.homeModules.ghostty
         self.homeModules.gimp
         self.homeModules.git
         self.homeModules.gomi
