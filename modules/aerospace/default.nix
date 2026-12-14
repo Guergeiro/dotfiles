@@ -31,7 +31,7 @@
             config-version = 2;
             mode.main.binding = {
               alt-enter = ''
-                exec-and-forget open -n "${config.home.homeDirectory}/Applications/Home Manager Apps/Alacritty.app";
+                exec-and-forget open -n "${config.home.homeDirectory}/Applications/Home Manager Apps/Ghostty.app";
               '';
               alt-shift-r = "reload-config";
               alt-f = "layout floating tiling";

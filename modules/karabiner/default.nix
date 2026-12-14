@@ -107,6 +107,7 @@
                           type = "frontmost_application_if";
                           bundle_identifiers = [
                             "^org\\.alacritty$"
+                            "^com\\.mitchellh\\.ghostty$"
                           ];
                         }
                       ];
