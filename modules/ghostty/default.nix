@@ -8,6 +8,7 @@ in
   flake.homeModules.ghostty = { pkgs, ... }: {
     programs.ghostty = {
       enable = true;
+      package = if pkgs.stdenv.hostPlatform.isDarwin then pkgs.ghostty-bin else pkgs.ghostty;
       enableBashIntegration = true;
       enableZshIntegration = pkgs.stdenv.hostPlatform.isDarwin;
       clearDefaultKeybinds = true;
