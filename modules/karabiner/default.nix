@@ -145,26 +145,6 @@
                         ];
                         type = "basic";
                       }
-                      {
-                        description = "Change cmd+shift+v to standard cmd+v (paste) on terminal";
-                        conditions = conditions;
-                        from = {
-                          key_code = "v";
-                          modifiers = {
-                            mandatory = [
-                              "left_control"
-                              "left_shift"
-                            ];
-                          };
-                        };
-                        to = [
-                          {
-                            key_code = "v";
-                            modifiers = [ "left_command" ];
-                          }
-                        ];
-                        type = "basic";
-                      }
                     ];
                 }
                 {
