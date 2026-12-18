@@ -24,6 +24,7 @@ in
           font-style-bold = style;
           font-style-italic = style;
           font-style-bold-italic = style;
+          font-feature = "-calt, -liga, -dlig";
           cursor-style = "block";
           cursor-style-blink = true;
           shell-integration-features = "no-cursor";
